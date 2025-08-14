@@ -81,7 +81,16 @@ public class Calculator {
                 public void actionPerformed(ActionEvent e) {
                     JButton button = (JButton) e.getSource();
                     String buttonValue = button.getText();
-                    if (Arrays.asList(rightSymbols).contains(buttonValue)) {
+                    if (buttonValue.equals("√")) {
+                        double numDisplay = Double.parseDouble(displayLabel.getText());
+                        if (numDisplay < 0) {
+                            displayLabel.setText("Error");
+                        } else {
+                            displayLabel.setText(removeZeroDecimal(Math.sqrt(numDisplay)));
+                        }
+                        clearAll();
+                    }
+                    else if (Arrays.asList(rightSymbols).contains(buttonValue)) {
                         if (buttonValue == "=") {
                             if (A != null) {
                                 B = displayLabel.getText();
